@@ -1,12 +1,12 @@
 {
     "manifest_version": 2,
-    "name": "Reply with subaddress",
-    "description": "Sets from address of replies to original recipient",
-    "version": "0.2.0",
-    "author": "Alexander Stehlik",
+    "name": "Wildcard Reply",
+    "description": "Sets from address of replies to wildcard recipient",
+    "version": "1.0.0",
+    "author": "Keith Reynolds",
     "applications": {
         "gecko": {
-            "id": "subaddress-reply@swebhosting.de",
+            "id": "wildcard-reply@keithr.com",
             "strict_min_version": "91.0"
         }
     },
@@ -18,7 +18,7 @@
     "background": {
         "scripts": [
             "lib/email-addresses.js",
-            "background.js"
+            "wildcard-reply.js"
         ]
     },
     "permissions": [

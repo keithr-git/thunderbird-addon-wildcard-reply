@@ -39,12 +39,11 @@ async function extractRecipientMailAddresses(message) {
 
 function detectSubaddress(identityMail, relatedRecipients) {
     const identityMailParts = identityMail.split('@');
-    const identityMailUser = escapeRegExp(identityMailParts[0]);
     const identityMailDomain = escapeRegExp(identityMailParts[1]);
-    const subaddressRegex = new RegExp(identityMailUser + "[\-+].+@" + identityMailDomain, "i");
+    const subdomainRegex = new RegExp(".+@(.+\.)?" + identityMailDomain, "i");
 
     return relatedRecipients.find((possibleSubaddress) => {
-        return possibleSubaddress.match(subaddressRegex);
+        return possibleSubaddress.match(subdomainRegex);
     });
 }
 
@@ -73,7 +72,7 @@ async function handleTabCreation(tab) {
 
     const relatedRecipients = await extractRecipientMailAddresses(relatedMessage);
 
-    // If message was sent to original mail address we do not need to look for subaddresses.
+    // If message was sent to original mail address we do not need to look for subdomains.
     if (relatedRecipients.includes(originalFrom.address)) {
         return;
     }

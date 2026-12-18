@@ -1,34 +1,20 @@
-# Subaddress Reply
+# Wildcard Reply
 
 This Thunderbird Add-on handles replying to a messages that were sent to a
-[subaddess](https://en.wikipedia.org/wiki/Email_address#Subaddressing).
+wildcard address. For example, if you own the domain `mydomain.tld` and have it
+set up so that email to `<anything>@mydomain.tld` and/or `<anything>@<anything>.mydomain.tld`
+(where `<anything>` matches any valid email address string) is sent to you, this extension
+will use any matching recipient address as the sender address when you reply.
 
 An example:
 
-1. You primary mail address is tim@mymail.tld
-2. You receive a mail to the subaddress tim+mailinglists@mymail.tld
-3. When you reply to this mail the sender is set to tim+mailinglists@mymail.tld by this Add-on
-
-## What is a subaddress?
-
-Mail software like [Postfix](https://www.postfix.org/postconf.5.html#recipient_delimiter) 
-or [qmail](http://cr.yp.to/qmail.html) or providers like
-[Gmail](https://support.google.com/a/users/answer/9308648?hl=en) allow the usage of so called subaddresses.
-
-This means you can add suffixes to your primary mail address and get an unlimited amount of mail addresses.
-
-Postfix or Gmail use `+` as a separator by default, qmail uses `-`.
-
-This means when your primary address is tim@mymail.tld you will also receive mails that are send
-to tim+mailinglists@mymail.tld or tim+shopping@mymail.tld.
-
-This allows you to filter emails depending on the recipient to which they are sent. I also allows you to
-track if a company is giving your email address to third parties when you embed the company's name
-in your mail address e.g. tim+a-company@mymail.tld
+1. You primary mail address is me@mydomain.tld
+2. You receive a mail to the address listname@mailinglists.mydomain.tld
+3. When you reply to this mail the sender is set to listname@mailinglists.mydomain.tld
 
 ## Permissions
 
-These permissions are required by the Add-on for these reasons:
+These permissions are required by the extension for these reasons:
 
 ### `tabs`
 
